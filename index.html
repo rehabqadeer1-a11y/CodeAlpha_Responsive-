@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Image Gallery</title>
+     <link rel="stylesheet" href="Style.css">
+
+</head>
+<body>
+    <link rel="stylesheet" href="Style.css">
+    <h1>Responsive Image Gallery</h1>
+
+<div class="gallery">
+
+    <div class="gallery-item">
+        <img src="https://picsum.photos/id/1015/800/600" alt="">
+        <div class="overlay">
+            <h3>Mountain View</h3>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://picsum.photos/id/1016/800/600" alt="">
+        <div class="overlay">
+            <h3>Forest Lake</h3>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://picsum.photos/id/1025/800/600" alt="">
+        <div class="overlay">
+            <h3>Beautiful Parrot</h3>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://picsum.photos/id/1035/800/600" alt="">
+        <div class="overlay">
+            <h3>Ocean Waves</h3>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://picsum.photos/id/1043/800/600" alt="">
+        <div class="overlay">
+            <h3>Nature Road</h3>
+        </div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="https://picsum.photos/id/1050/800/600" alt="">
+        <div class="overlay">
+            <h3>Golden Desert</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+
+    <span class="close" id="closeBtn">&times;</span>
+
+    <img id="lightboxImg" src="" alt="">
+
+    <div class="controls">
+        <button class="btn" id="prevBtn">⟵ Previous</button>
+        <button class="btn" id="nextBtn">Next ⟶</button>
+    </div>
+
+</div>
+
+<script>
+
+    const galleryImages = document.querySelectorAll('.gallery-item img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    const closeBtn = document.getElementById('closeBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    let currentIndex = 0;
+
+    // Open Lightbox
+    galleryImages.forEach((img, index) => {
+
+        img.addEventListener('click', () => {
+
+            currentIndex = index;
+            showImage();
+
+            lightbox.classList.add('active');
+        });
+
+    });
+
+    // Show Current Image
+    function showImage(){
+        lightboxImg.src = galleryImages[currentIndex].src;
+    }
+
+    // Next Button
+    nextBtn.addEventListener('click', () => {
+
+        currentIndex = (currentIndex + 1) % galleryImages.length;
+        showImage();
+
+    });
+
+    // Previous Button
+    prevBtn.addEventListener('click', () => {
+
+        currentIndex =
+            (currentIndex - 1 + galleryImages.length)
+            % galleryImages.length;
+
+        showImage();
+
+    });
+
+    // Close Lightbox
+    closeBtn.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+    });
+
+    // Close on Background Click
+    lightbox.addEventListener('click', (e) => {
+
+        if(e.target === lightbox){
+            lightbox.classList.remove('active');
+        }
+
+    });
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+
+        if(!lightbox.classList.contains('active')) return;
+
+        if(e.key === 'ArrowRight'){
+            currentIndex =
+                (currentIndex + 1) % galleryImages.length;
+            showImage();
+        }
+
+        if(e.key === 'ArrowLeft'){
+            currentIndex =
+                (currentIndex - 1 + galleryImages.length)
+                % galleryImages.length;
+
+            showImage();
+        }
+
+        if(e.key === 'Escape'){
+            lightbox.classList.remove('active');
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,224 @@
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:#0f172a;
+        color:#fff;
+        min-height:100vh;
+        padding:40px 20px;
+    }
+
+    h1{
+        text-align:center;
+        margin-bottom:35px;
+        font-size:clamp(2rem,4vw,3rem);
+        letter-spacing:2px;
+    }
+
+    /* Gallery Grid */
+    .gallery{
+        width:100%;
+        max-width:1300px;
+        margin:auto;
+
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+    }
+
+    .gallery-item{
+        position:relative;
+        overflow:hidden;
+        border-radius:16px;
+        cursor:pointer;
+        box-shadow:0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    .gallery-item img{
+        width:100%;
+        height:280px;
+        object-fit:cover;
+        display:block;
+
+        transition:
+            transform 0.5s ease,
+            filter 0.5s ease;
+    }
+
+    /* Hover Effect */
+    .gallery-item:hover img{
+        transform:scale(1.1);
+        filter:brightness(70%);
+    }
+
+    .overlay{
+        position:absolute;
+        inset:0;
+        background:linear-gradient(
+            to top,
+            rgba(0,0,0,0.7),
+            rgba(0,0,0,0.1)
+        );
+
+        display:flex;
+        align-items:flex-end;
+        padding:20px;
+
+        opacity:0;
+        transition:opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .overlay{
+        opacity:1;
+    }
+
+    .overlay h3{
+        transform:translateY(20px);
+        transition:transform 0.4s ease;
+    }
+
+    .gallery-item:hover .overlay h3{
+        transform:translateY(0);
+    }
+
+    /* Lightbox */
+    .lightbox{
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.95);
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+
+        opacity:0;
+        visibility:hidden;
+
+        transition:all 0.4s ease;
+        z-index:1000;
+        padding:20px;
+    }
+
+    .lightbox.active{
+        opacity:1;
+        visibility:visible;
+    }
+
+    .lightbox img{
+        width:90%;
+        max-width:950px;
+        max-height:75vh;
+
+        object-fit:contain;
+        border-radius:12px;
+
+        transform:scale(0.8);
+        transition:transform 0.4s ease;
+    }
+
+    .lightbox.active img{
+        transform:scale(1);
+    }
+
+    /* Close Button */
+    .close{
+        position:absolute;
+        top:25px;
+        right:35px;
+
+        font-size:45px;
+        color:white;
+        cursor:pointer;
+
+        transition:0.3s ease;
+    }
+
+    .close:hover{
+        transform:rotate(90deg);
+        color:#38bdf8;
+    }
+
+    /* Navigation Buttons */
+    .controls{
+        margin-top:25px;
+        display:flex;
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .btn{
+        padding:12px 28px;
+        border:none;
+        border-radius:10px;
+
+        background:#38bdf8;
+        color:white;
+        font-size:16px;
+        font-weight:bold;
+
+        cursor:pointer;
+
+        transition:
+            background 0.3s ease,
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .btn:hover{
+        background:#0ea5e9;
+        transform:translateY(-3px);
+        box-shadow:0 8px 18px rgba(56,189,248,0.4);
+    }
+
+    /* Responsive Design */
+    @media (max-width:768px){
+
+        .gallery{
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        }
+
+        .gallery-item img{
+            height:220px;
+        }
+
+        .btn{
+            padding:10px 22px;
+            font-size:15px;
+        }
+
+        .close{
+            top:15px;
+            right:20px;
+            font-size:38px;
+        }
+    }
+
+    @media (max-width:480px){
+
+        body{
+            padding:25px 15px;
+        }
+
+        .gallery{
+            grid-template-columns:1fr;
+        }
+
+        .gallery-item img{
+            height:240px;
+        }
+
+        .controls{
+            gap:12px;
+        }
+
+        .btn{
+            width:130px;
+        }
+    }
